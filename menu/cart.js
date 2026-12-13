@@ -1,9 +1,10 @@
 import { dashboard, input } from "../index.js";
 import { cartItems, historyItems } from "../item/item.js";
 import { menu } from "./main.js";
+import { clearScreen } from "../index.js";
 
 export async function cart() {
-  console.log("  ======== CART ========");
+  console.log("  ==========  CART  ==========");
   console.log("");
   const cartNew = cartItems;
   if (cartNew.length === 0) {
@@ -16,6 +17,7 @@ export async function cart() {
     console.log(" │  2. Dashboard        │");
     console.log("  ====================== ");
     const answer = await input("Your choice: ");
+    clearScreen();
     const choice = Number(answer);
     if (choice == 1) {
       await menu();
@@ -31,7 +33,7 @@ export async function cart() {
   cartNew.forEach(({ order, jumlah, subtotal }) => {
     console.log("  ============================");
     console.log("           ORDER LIST         ");
-    console.log("  ============================");
+    console.log("  ----------------------------");
     console.log("  Nama :" + order.name);
     console.log("  Price :" + order.price);
     console.log("  Quantity :" + jumlah);
@@ -51,13 +53,17 @@ export async function afterCart() {
   console.log("  ====================== ");
 
   const answer = await input("Your choice: ");
+  clearScreen();
   const choice = Number(answer);
 
   if (choice == 1) {
+    clearScreen();
     await dashboard();
   } else if (choice == 2) {
+    clearScreen();
     await menu();
   } else if (choice == 3) {
+    clearScreen();
     await checkOut();
   } else {
     console.log("No option. Enter a valid choice!");

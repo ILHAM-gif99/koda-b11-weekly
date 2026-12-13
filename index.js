@@ -16,11 +16,14 @@ export function input(pertanyaan) {
   });
 }
 
+export const clearScreen = () => {
+  console.clear();
+  process.stdout.write("\x1b[3J\x1b[2J\x1b[H");
+};
+
 export async function dashboard() {
-  console.log(" ===========     WELCOME    =============");
-  console.log("|                                        |");
+  console.log(" ========================================");
   console.log("|               MAIN MENU                |");
-  console.log("|                                        |");
   console.log(" ========================================");
 
   const dash = ["1. Order", "2. Cart", "3. History", "4. Exit"];
@@ -30,8 +33,8 @@ export async function dashboard() {
   });
 
   console.log(" ========================================");
-
   const choice = await input("Your choice: ");
+  clearScreen();
   switch (choice) {
     case "1":
       await menu();
@@ -48,7 +51,7 @@ export async function dashboard() {
       break;
     default:
       console.log("Option not available!");
-      await dash();
+      await dashboard();
       break;
   }
 }

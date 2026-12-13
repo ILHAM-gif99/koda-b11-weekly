@@ -4,11 +4,10 @@ import { dashboard } from "../index.js";
 import { menu } from "./main.js";
 
 export async function history() {
-  console.log("  ====      HISTORY     === ");
-
+  console.log("  ==========   HISTORY   =========");
   const historyNew = historyItems;
   if (historyNew.length === 0) {
-    console.log("  ==== CART IS EMPTY === ");
+    console.log("  ======= HISTORY IS EMPTY =======");
     console.log(" ");
     console.log("  ====================== ");
     console.log(" |         MENU         │");
@@ -32,7 +31,7 @@ export async function history() {
     transaksi.order.forEach(({ order, jumlah, subtotal }) => {
       console.log("   Name     : " + order.name);
       console.log("   Price    : Rp " + order.price);
-      console.log("   Quantity   : " + jumlah);
+      console.log("   Quantity : " + jumlah);
       console.log("   Subtotal : Rp " + subtotal);
       console.log("  --------------------------------");
     });

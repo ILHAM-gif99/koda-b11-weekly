@@ -2,17 +2,19 @@ import { input } from "../index.js";
 import { getItems, cartItems } from "../item/item.js";
 import { cart } from "./cart.js";
 import { dashboard } from "../index.js";
+import { clearScreen } from "../index.js";
 
 export async function menu() {
   console.log(" ========================================");
-  console.log("|                 MENU                   |");
-  console.log(" ========================================");
+  console.log("                  MENU                   ");
+  console.log(" ----------------------------------------");
   const listMenu = await getItems();
   for (let i = 0; i < listMenu.length; i++) {
-    console.log("|" + listMenu[i].category.padEnd(40) + "|");
+    console.log("  " + listMenu[i].category);
   }
   console.log(" ========================================");
   const answer = await input("Pilih menu: ");
+  clearScreen();
   const choice = Number(answer);
   if (!Number.isInteger(choice) || choice < 1 || choice > listMenu.length) {
     console.log("Kategori tidak ada");
@@ -22,12 +24,16 @@ export async function menu() {
 
   const menuChoice = listMenu[choice - 1];
   console.log(" ========================================");
-  console.log("|              CHOICE MENU               |");
-  console.log(" ========================================");
+  console.log("               CHOICE MENU               ");
+  console.log(" ----------------------------------------");
   let i = 0;
   while (i < menuChoice.menu.length) {
     console.log(
-      menuChoice.menu[i].name + " --- " + "Rp. " + menuChoice.menu[i].price,
+      "  " +
+        menuChoice.menu[i].name +
+        " --- " +
+        "Rp. " +
+        menuChoice.menu[i].price,
     );
     i++;
   }
@@ -35,7 +41,6 @@ export async function menu() {
   console.log(" ========================================");
 
   const pilihan = Number(await input("Your choice: "));
-  console.log(" ========================================");
   const pilihMenu = menuChoice.menu[pilihan - 1];
   if (
     !Number.isInteger(pilihan) ||
@@ -53,6 +58,7 @@ export async function menu() {
     console.log("Enter at least 1");
     return;
   }
+  clearScreen();
 
   const cariMenu = cartItems.find((item) => item.order.name === pilihMenu.name);
 
@@ -82,6 +88,7 @@ async function afterOrder() {
   console.log("  ====================== ");
 
   const answer = await input("Your choice: ");
+  clearScreen();
   const choice = Number(answer);
   switch (choice) {
     case 1:

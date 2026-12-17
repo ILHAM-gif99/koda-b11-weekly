@@ -48,7 +48,7 @@ export async function dashboard() {
     case "4":
       console.log("Thanks for visiting!");
       rl.close();
-      break;
+      return;
     default:
       console.log("Option not available!");
       await dashboard();

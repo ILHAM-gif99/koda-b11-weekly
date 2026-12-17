@@ -2,6 +2,7 @@ import { input } from "../index.js";
 import { historyItems } from "../item/item.js";
 import { dashboard } from "../index.js";
 import { menu } from "./main.js";
+import { clearScreen } from "../index.js";
 
 export async function history() {
   console.log("  ==========   HISTORY   =========");
@@ -18,9 +19,15 @@ export async function history() {
     const answer = await input("Your choice: ");
     const choice = Number(answer);
     if (choice == 1) {
+      clearScreen();
       await menu();
-    } else {
+    } else if (choice == 2) {
+      clearScreen();
       await dashboard();
+    } else {
+      console.log("Option not available");
+      clearScreen();
+      await history();
     }
   }
   historyNew.forEach((transaksi, index) => {
@@ -48,8 +55,10 @@ export async function history() {
   const answer = await input("Your choice: ");
   const ch = Number(answer);
   if (ch == "1") {
+    clearScreen();
     await dashboard();
   } else if (ch == "2") {
+    clearScreen();
     await menu();
   } else {
     console.log("No option. Enter a valid choice!");

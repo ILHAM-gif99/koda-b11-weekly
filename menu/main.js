@@ -51,7 +51,7 @@ export async function menu() {
     await menu();
     return;
   }
-  const qty = Number(await input("Enter the amount: "));
+  const qty = Number(await input("Enter the quantity: "));
   console.log(" ========================================");
 
   if (!Number.isInteger(qty) || qty < 1) {
